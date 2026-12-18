@@ -1,4 +1,4 @@
-function [time,level_diff,level] = inventory_level(lambda,d,t0,delta_t,Q)
+function [time,level_diff,level] = inventory_level(lambda,demand,t0,delta_t,Q)
 % generate the inventory levels
 % input parameter:
 % lambda: decay rate
@@ -13,12 +13,12 @@ function [time,level_diff,level] = inventory_level(lambda,d,t0,delta_t,Q)
 
 
 % calculate order cycle based on order quantity
-T=Q/d;
+T=Q/demand;
 % the moment when the inventory drops to 0
 tT=t0+T;
 % generate sampling time with time resolution as the step size
 time=[(t0+delta_t):delta_t:tT]';
-level=d*exp(-lambda.*(time-t0)).*(tT-time);
+level=demand*(tT-time).*exp(-lambda.*(time-t0));
 % inventory changes
 level_diff=diff([Q;level]);
 
